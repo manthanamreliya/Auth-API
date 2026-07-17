@@ -11,7 +11,7 @@ const router = express.Router();
 router.patch('/', ensureAuthenticated, async(req, res)=>{
 
     const { name } = req.body;
-    await db.update(usersTable).set({name}).where(eq(usersTable.id, user,id));
+    await db.update(usersTable).set({name}).where(eq(usersTable.id, user.id));
 
     return res.json({ status : 'success'});
 })
