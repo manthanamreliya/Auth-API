@@ -1,300 +1,171 @@
-# 🔐 Authentication Session API
+# 🔐 Authentication API
 
-A production-inspired REST API built with **Node.js**, **Express.js**, **PostgreSQL**, and **Drizzle ORM** that implements **Session-Based Authentication**.
+A collection of production-style authentication implementations built with **Node.js**, **Express.js**, **PostgreSQL**, and **Drizzle ORM**.
 
-Users can sign up, log in, maintain authenticated sessions, retrieve their profile, and update their profile securely.
+This repository demonstrates different authentication strategies used in modern backend applications and serves as a learning resource for understanding how authentication works internally.
 
 ---
 
-## 🚀 Features
+## 📂 Repository Structure
 
-- User Registration (Signup)
+```text
+Authentication-API/
+│
+├── session-auth/
+│   ├── db/
+│   ├── routes/
+│   ├── index.js
+│   ├── package.json
+│   └── ...
+│
+├── jwt-auth/
+│   ├── db/
+│   ├── middleware/
+│   ├── routes/
+│   ├── index.js
+│   ├── package.json
+│   └── ...
+│
+└── README.md
+```
+
+---
+
+# 🚀 Projects
+
+## 1️⃣ Session-Based Authentication
+
+**Location**
+
+```text
+session-auth/
+```
+
+### Features
+
+- User Registration (Sign Up)
 - User Login
+- Password Hashing using bcrypt
 - Session-Based Authentication
-- Password Hashing using HMAC + Salt
+- Protected Routes
+- User Profile
 - PostgreSQL Database
 - Drizzle ORM
-- Protected Routes
-- User Profile API
-- Update User Profile
-- Docker Support for PostgreSQL
-- Environment Variable Configuration
+
+### Authentication Flow
+
+```text
+Sign Up
+   ↓
+Store User
+   ↓
+Login
+   ↓
+Create Session
+   ↓
+Store Session
+   ↓
+Client sends Session ID
+   ↓
+Authenticate User
+```
 
 ---
 
-## 🛠️ Tech Stack
+## 2️⃣ JWT Authentication
+
+**Location**
+
+```text
+jwt-auth/
+```
+
+### Features
+
+- User Registration
+- User Login
+- Password Hashing
+- JWT Authentication
+- Authentication Middleware
+- Protected Routes
+- Admin Routes
+- PostgreSQL Database
+- Drizzle ORM
+
+### Authentication Flow
+
+```text
+Login
+   ↓
+Generate JWT
+   ↓
+Return Token
+   ↓
+Client stores Token
+   ↓
+Authorization Header
+   ↓
+Verify JWT
+   ↓
+Access Protected Routes
+```
+
+---
+
+# 🛠️ Tech Stack
 
 - Node.js
 - Express.js
 - PostgreSQL
 - Drizzle ORM
 - Docker
-- Crypto (Node.js)
+- bcrypt
+- JSON Web Token (JWT)
 - pnpm
 
 ---
 
-## 📂 Project Structure
+# ⚙️ Getting Started
 
-```
-.
-├── db
-│   ├── index.js
-│   └── schema.js
-│
-├── routes
-│   └── user.routes.js
-│
-├── docker-compose.yml
-├── drizzle.config.js
-├── index.js
-├── package.json
-└── .env
+Clone the repository
+
+```bash
+git clone https://github.com/manthanamreliya/Auth-API.git
 ```
 
 ---
 
-## ⚙️ Installation
-
-### Clone Repository
+## Run Session Authentication
 
 ```bash
-git clone https://github.com/<your-username>/authentication-session.git
-```
-
-```bash
-cd authentication-session
-```
-
-### Install Dependencies
-
-```bash
+cd session-auth
 pnpm install
-```
-
----
-
-## 🐳 Start PostgreSQL using Docker
-
-```bash
-docker compose up -d
-```
-
----
-
-## 🔑 Environment Variables
-
-Create a `.env` file.
-
-```env
-PORT=8000
-
-DATABASE_URL=postgresql://username:password@localhost:5432/database_name
-```
-
----
-
-## 🗄️ Database Migration
-
-Generate migration
-
-```bash
-pnpm drizzle-kit generate
-```
-
-Push schema
-
-```bash
-pnpm drizzle-kit push
-```
-
----
-
-## ▶️ Run Project
-
-```bash
 pnpm dev
 ```
 
-Server
+---
 
-```
-http://localhost:8000
+## Run JWT Authentication
+
+```bash
+cd jwt-auth
+pnpm install
+pnpm dev
 ```
 
 ---
 
-# 📡 API Endpoints
+# 📖 Authentication Concepts Covered
 
-## Health Check
-
-### GET /
-
-Returns server status.
-
----
-
-## Signup
-
-### POST /user/signup
-
-### Request
-
-```json
-{
-  "name": "John Doe",
-  "email": "john@gmail.com",
-  "password": "12345678"
-}
-```
-
-### Response
-
-```json
-{
-  "status": "success",
-  "data": {
-    "userId": 1
-  }
-}
-```
-
----
-
-## Login
-
-### POST /user/login
-
-### Request
-
-```json
-{
-  "email": "john@gmail.com",
-  "password": "12345678"
-}
-```
-
-### Response
-
-```json
-{
-  "status": "success",
-  "sessionId": "YOUR_SESSION_ID"
-}
-```
-
----
-
-## Get Current User
-
-### GET /user
-
-### Headers
-
-```
-session-id: YOUR_SESSION_ID
-```
-
-### Response
-
-```json
-{
-  "user": {
-    "id": 1,
-    "name": "John Doe",
-    "email": "john@gmail.com"
-  }
-}
-```
-
----
-
-## Update User
-
-### PATCH /user
-
-### Headers
-
-```
-session-id: YOUR_SESSION_ID
-```
-
-### Request
-
-```json
-{
-  "name": "Updated Name"
-}
-```
-
-### Response
-
-```json
-{
-  "status": "success"
-}
-```
-
----
-
-# 🔒 Authentication Flow
-
-```
-Signup
-   │
-   ▼
-Store User + Salt + Password Hash
-   │
-   ▼
-Login
-   │
-   ▼
-Verify Password
-   │
-   ▼
-Create Session
-   │
-   ▼
-Return Session ID
-   │
-   ▼
-Client stores Session ID
-   │
-   ▼
-Client sends Session ID in every request
-   │
-   ▼
-Server validates Session
-   │
-   ▼
-Access Protected Routes
-```
-
----
-
-# 🔐 Password Security
-
-Passwords are never stored in plain text.
-
-Authentication uses:
-
-- Random Salt Generation
-- HMAC SHA-256 Password Hashing
-
----
-
-
-# 📚 Learning Objectives
-
-This project demonstrates:
-
-- REST API Design
-- Express Middleware
+- Authentication vs Authorization
 - Session-Based Authentication
+- JWT Authentication
 - Password Hashing
-- PostgreSQL Integration
-- Drizzle ORM
 - Protected Routes
-- Dockerized Database
-- Environment Configuration
+- Middleware
+- HTTP Headers
+- Request Lifecycle
+- PostgreSQL Integration
+- REST APIs
 
+---
